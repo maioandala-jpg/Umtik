@@ -5,7 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o umtik_v6.zip
+      - run: unzip -o umtik_v7.zip
+      - run: sed -i '/uses-permission.*_SMS/d' umtik/app/src/main/AndroidManifest.xml
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
