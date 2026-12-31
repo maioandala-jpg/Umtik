@@ -5,7 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o umtik_v10.zip
+      - run: unzip -o umtik_v11.zip
+      - run: |
+          curl -fLO https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip
+          unzip -q vosk-model-small-pt-0.3.zip
+          mkdir -p umtik/app/src/main/assets
+          mv vosk-model-small-pt-0.3 umtik/app/src/main/assets/model-pt
+          echo v1 > umtik/app/src/main/assets/model-pt/uuid
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
