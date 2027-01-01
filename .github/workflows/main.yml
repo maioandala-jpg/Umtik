@@ -5,7 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o umtik_v12.zip
+      - run: unzip -o umtik_v13.zip
+      - env:
+          GEMINI: ${{ secrets.GEMINI }}
+        run: |
+          printf 'package com.andala.umtik\nconst val CHAVE_GEMINI = "%s"\n' "$(echo "$GEMINI" | tr -d ' \n\r')" > umtik/app/src/main/java/com/andala/umtik/Chave.kt
       - run: |
           curl -fLO https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip
           unzip -q vosk-model-small-pt-0.3.zip
