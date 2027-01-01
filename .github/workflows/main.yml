@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o umtik_v11.zip
+      - run: unzip -o umtik_v12.zip
       - run: |
           curl -fLO https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip
           unzip -q vosk-model-small-pt-0.3.zip
