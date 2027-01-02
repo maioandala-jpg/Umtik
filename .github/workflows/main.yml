@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o umtik_v13.zip
+      - run: unzip -o umtik_v17.zip
       - env:
           GEMINI: ${{ secrets.GEMINI }}
         run: |
